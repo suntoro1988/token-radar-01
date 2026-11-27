@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Token Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Pre-Token Radar</h1>
+    <p class="sub">Protocols that record no token, ranked by <b>implied value = launch value &times; launch odds</b>, both fitted on this snapshot from TVL, 7-day growth and time with no token. The verdict says whether farming it pays at your deposit, after gas, capital and risk.</p>
+  </div>
+  <p class="src" id="src"></p>
+</header>
+<section class="kpis" id="kpis"></section>
+<section class="checks" id="checks"></section>
+<nav class="tabs" id="tabs">
+  <button data-tab="board" class="on">Board</button>
+  <button data-tab="model">Model check</button>
+  <button data-tab="anchors">Token trades (anchors)</button>
+  <button data-tab="aside">Set aside</button>
+</nav>
+<section id="board" class="pane">
+  <p class="best" id="best"></p>
+  <div class="preview" id="preview"></div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search protocol, category, chain">
+    <select id="fGroup"><option value="">Watchlist + early</option><option value="watch">Watchlist only</option><option value="early">Early (outside watchlist)</option></select>
+    <select id="fVerdict"><option value="">Every verdict</option><option value="FARM">Farm</option><option value="MARGINAL">Marginal</option><option value="SKIP">Skip</option></select>
+    <select id="fFamily"></select>
+    <select id="fChain"></select>
+    <label>Deposit <select id="deposit"><option>1000</option><option selected>10000</option><option>50000</option></select></label>
+    <label>Weeks <select id="weeks"><option>4</option><option>8</option><option selected>12</option><option>26</option></select></label>
+    <label>Drop share <select id="share"><option value="0.03">3%</option><option value="0.07" selected>7%</option><option value="0.15">15%</option></select></label>
+    <button id="reset">Reset</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="split">
+    <div class="tablewrap"><table id="tbl"><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+    <aside id="detail" class="detail" hidden></aside>
+  </div>
+</section>
+<section id="model" class="pane" hidden></section>
+<section id="anchors" class="pane" hidden></section>
+<section id="aside" class="pane" hidden></section>
+<script src="../data.js"></script>
+<script src="radar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
